@@ -1,0 +1,134 @@
+{
+  "_mode_emploi": "Modifiez seulement le texte entre guillemets après « fr » et « en ». « graphe » sert à vous repérer. Pour un guillemet dans un texte, utilisez « » ou \\\".",
+  "bouton": {
+    "fr": "À quoi ça sert",
+    "en": "Why it matters"
+  },
+  "textes": {
+    "plot": {
+      "graphe": "Graphe de f",
+      "fr": "Ici, vous voyez la surface associée à une fonction à deux variables : au lieu d’une simple courbe en 2D, chaque point du plan $(x, y)$ reçoit une hauteur $z$. On obtient ainsi un relief en 3D, plus proche des formes et objets de notre espace.",
+      "en": "See the overall shape of the function before studying it."
+    },
+    "domaine": {
+      "graphe": "Domaine de définition",
+      "fr": "Affiche le domaine de définition de la fonction : les conditions sur $(x, y)$ pour lesquelles le calcul est valide (et, par extension, celles qui sont exclues).",
+      "en": "Know where f exists: the whole study takes place inside it."
+    },
+    "surfaceDx": {
+      "graphe": "Dérivée partielle ∂f/∂x",
+      "fr": "La fonction que vous avez représente le coefficient directeur (uniquement de la variable $x$), donc au plus cette fonction (dérivée partielle) est haute, au plus la fonction 'grimpe' en $x$, aussi on peut se poser la question de pourquoi cela est en 3D alors que l'on parle uniquement de $x$, car la dérivée partielle de $x$ dépend de $y$, pas forcément tout le temps mais cela peut arriver.",
+      "en": "Measure how f changes when only x varies."
+    },
+    "surfaceDy": {
+      "graphe": "Dérivée partielle ∂f/∂y",
+      "fr": "La fonction que vous avez représente le coefficient directeur (uniquement de la variable $y$), donc au plus cette fonction (dérivée partielle) est haute, au plus la fonction 'grimpe' en $y$, aussi on peut se poser la question de pourquoi cela est en 3D alors que l'on parle uniquement de $y$, car la dérivée partielle de $y$ dépend de $x$, pas forcément tout le temps mais cela peut arriver.",
+      "en": "Measure how f changes when only y varies."
+    },
+    "vue": {
+      "graphe": "Point sur la surface",
+      "fr": "Ici, on représente la fonction comme dans le premier graphe, mais ici on affiche en même temps les coefficients directeurs qui sont directement liés aux dérivées partielles du dessus. donc si vous prenez les deux dérivées partielles en des points de votre fonction vous tomberez sur l'une des pente par direction de vos fonctions a plusieurs variables",
+      "en": "Understand a partial derivative as the slope of a slice."
+    },
+    "planX": {
+      "graphe": "∂f/∂x le long du chemin",
+      "fr": "Suivre la dérivée quand le point se déplace.",
+      "en": "Follow the derivative as the point moves."
+    },
+    "planY": {
+      "graphe": "∂f/∂y le long du chemin",
+      "fr": "Suivre la dérivée quand le point se déplace.",
+      "en": "Follow the derivative as the point moves."
+    },
+    "diff": {
+      "graphe": "Différentiabilité",
+      "fr": "Dans ce cas, on teste si la surface que l'on a approchée par le plan tangent au point a. Pour cela, on prend le reste (l’écart entre la fonction et son approximation) $r(h) = f(a+h) - f(a) - Df_a(h)$ et on regarde si elle devient négligeable face à la taille du déplacement entre $a$ et $a+h$ (pour cela, on fait tendre $h \to 0$), en soit on fait simplement $\lim_{h \to 0} \frac{\vert{}r(h)\vert{}}{\Vert{}h\Vert{}} = 0$",
+      "en": "Check that a linear map approximates f well near a."
+    },
+    "planGrad": {
+      "graphe": "Gradient",
+      "fr": "Le gradient ($\nabla f$) donne la direction dans le plan $(x, y)$ où la fonction augmente le plus vite localement, et sa norme $\Vert{}\nabla f\Vert{}$ mesure l’intensité de cette pente maximale. En notant $Df_a(h) = \frac{\partial f}{\partial x}(a)\,h_1 + \frac{\partial f}{\partial y}(a)\,h_2 = \nabla f(a)\cdot h$, la différentiabilité s’écrit :$$f(a + h) = f(a) + \nabla f(a)\cdot h + o(\Vert{}h\Vert{}) \quad \text{quand } h \to 0$$.",
+      "en": "Find the direction of steepest ascent."
+    },
+    "planTg": {
+      "graphe": "Plan tangent",
+      "fr": "C’est la version géométrique de la différentiabilité : les dérivées partielles donnent les pentes du plan, le gradient résume la pente maximale, et cet écran te montre jusqu’où tu peux faire confiance au plan tangent avant que la courbure ne soit plus fiable",
+      "en": "Replace f by an affine function near a point."
+    },
+    "planDepart": {
+      "graphe": "Jacobienne du graphe",
+      "fr": "Décrit la transformation locale qui fait passer du plan $(x, y)$ à la surface $z = f(x, y)$ autour de $a$. Sa matrice jacobienne $J_F(a)$ (ici de taille $3 \times 2$) n’est pas carrée — il n’y a donc pas de déterminant — mais ses deux colonnes engendrent le plan tangent lorsque $f$ est différentiable en $a$. Elle permet aussi de calculer le facteur d’étirement des surfaces via la norme du produit vectoriel $\Vert{}\frac{\partial F}{\partial x} \wedge \frac{\partial F}{\partial y}\Vert{}$",
+      "en": "Describe how a small square maps onto the surface: F(x, y) = (x, y, f(x, y))."
+    },
+    "swPlan": {
+      "graphe": "Théorème de Schwarz",
+      "fr": "Le théorème de Schwarz assure que, pour une fonction suffisamment régulière (de classe $\mathcal{C}^2$), l’ordre dans lequel on dérive deux fois ne change pas le résultat : on peut dériver d’abord selon $x$ puis selon $y$, ou l’inverse, et obtenir exactement la même courbure croisée. En pratique, cela évite de calculer deux fois les mêmes dérivées secondes dans la matrice hessienne (qui devient symétrique), sert à contrôler si un champ de vecteurs peut dériver d’un potentiel, et garantit que les approximations d’ordre 2 ainsi que l’étude des extrema restent cohérentes.",
+      "en": "For a C² function, the order of differentiation does not matter."
+    },
+    "hePlan": {
+      "graphe": "Hessienne et courbure",
+      "fr": "Cet écran sert à analyser la courbure locale d’une fonction autour d’un point en examinant les valeurs propres — c’est-à-dire l’intensité et le sens de la courbure (positive pour une cuvette, négative pour un dôme, nulle ou quasi nulle pour une direction plate) — et les directions propres de sa matrice hessienne $H$, ce qui est indispensable pour qualifier un point critique (minimum local si toutes sont positives, maximum local si toutes sont négatives, col si leurs signes s’opposent) et repérer les cas où le test est insuffisant.",
+      "en": "Read the curvature of f in every direction."
+    },
+    "taPlan": {
+      "graphe": "Taylor-Young",
+      "fr": "remplacer localement une fonction complexe par un polynôme quadratique (ordre 2) pour l’optimisation (Newton, analyse de courbure) et vérifier numériquement la qualité de l’approximation.",
+      "en": "Approximate f by a polynomial of degree 1 or 2."
+    },
+    "coPlan": {
+      "graphe": "Convexité",
+      "fr": "Cet écran sert à vérifier si une fonction est convexe le long d’un segment $[A, B]$ — en croisant le critère géométrique (la fonction doit rester sous la corde reliant $A$ à $B$) et le critère de courbure (la hessienne $H$ doit rester semi-définie positive sur le trajet) — ce qui est crucial en optimisation pour savoir si un minimum local est garanti global et si la descente se comporte sainement.",
+      "en": "A convex function has no false minimum: every local minimum is global."
+    },
+    "planCh": {
+      "graphe": "Règle de la chaîne",
+      "fr": "Cet écran sert à comprendre comment les variations d’une fonction composée $g = f \circ \phi$ se transmettent d’un repère $(u, v)$ vers l’espace $(x, y)$ en combinant le gradient de $f$ et la matrice jacobienne $J_\phi$ — ce qui est indispensable pour les changements de variables (polaires, curvilignes), la rétropropagation en apprentissage automatique et le repérage des directions invariantes (où $\frac{\partial g}{\partial u}$ ou $\frac{\partial g}{\partial v}$ s’annule). Avec cette formule : $$\nabla g = \nabla f \cdot J_\phi$$",
+      "en": "Differentiate a function after a change of variables (polar here)."
+    },
+    "planImp": {
+      "graphe": "Fonctions implicites",
+      "fr": "Quand une courbe est définie par une équation $F(x,y)=0$ difficile à résoudre, cet écran vérifie si on peut la voir localement comme une fonction $y=\phi(x)$ (arc orange) et donne sa pente sans jamais trouver la formule explicite. ",
+      "en": "Know whether a level curve is locally a graph y = φ(x)."
+    },
+    "planInv": {
+      "graphe": "Inversion locale de ∇f",
+      "fr": "Cet écran sert à savoir si, autour d’un point $a$, on peut « revenir en arrière » sans ambiguïté — c’est-à-dire retrouver un seul point de départ à partir d’un vecteur gradient $F(x) = \nabla f(x)$ donné — grâce au critère $\det J_F(a) \neq 0$, qui garantit l’existence d’un inverse (comme la fonction réciproque) local (dont la jacobienne vaut $J_F^{-1}$) tout en rappelant que cette sécurité reste locale : même quand l’inversion marche près de $a$, d’autres points plus loin dans la fenêtre peuvent produire le même résultat ",
+      "en": "Know whether a point can be recovered from its gradient."
+    },
+    "jacDepart": {
+      "graphe": "Jacobienne et jacobien",
+      "fr": "Ici, une fois qu’on a repéré les points où $\nabla f = 0$, la jacobienne de $\nabla f$ — autrement dit la matrice hessienne (ici $2 \times 2$) — va nous aider à savoir de quel type de point critique il s’agit (minimum local, maximum local ou point selle). Si $\det H(a) > 0$, on a bien un extremum local (dont le signe de $\frac{\partial^2 f}{\partial x^2}(a)$ précise s’il s’agit d’un minimum ou d’un maximum) ; si $\det H(a) < 0$, c’est un point selle ; si $\det H(a) = 0$, le test ne conclut pas.",
+      "en": "The determinant measures the local area factor of a map, here F = ∇f."
+    },
+    "carte1": {
+      "graphe": "Points critiques",
+      "fr": "Cet écran sert à repérer d’un coup d’œil où s’annule le gradient ($\nabla f \approx 0$) pour lister les candidats aux extrema, à faire un premier tri via le déterminant de la hessienne ($\det H$) afin de repérer les cas non concluants ou dégénérés, et à détecter si les points critiques ne sont pas isolés.",
+      "en": "Locate the only candidates for an interior extremum, for differentiable f."
+    },
+    "carte2": {
+      "graphe": "Nature d’un point critique",
+      "fr": "Cet écran sert à inspecter en détail un point critique précis (où $\nabla f \approx 0$) pour comprendre sa nature géométrique réelle en croisant le verdict de la hessienne $H$ et le comportement effectif de $f$ le long des deux directions propres",
+      "en": "Tell minimum, maximum and saddle apart using the Hessian."
+    },
+    "carte3": {
+      "graphe": "Multiplicateurs de Lagrange",
+      "fr": "Cet écran sert à trouver les minimums et maximums d’une fonction $f(x, y)$ imposés le long d’une courbe contrainte $g(x, y) = 0$ (par la colinéarité $\nabla f = \lambda \nabla g$) — ce qui est fondamental en optimisation sous contraintes, en économie ou en physique — tout en montrant les cas particuliers où l’égalité des gradients ne suffit pas à isoler un optimum unique.",
+      "en": "Optimise f when the point must stay on a curve."
+    },
+    "carte4": {
+      "graphe": "Extrema sur un compact",
+      "fr": "Recherche le minimum et le maximum globaux de $f$ sur un carré fermé et borné $[-R, R]^2$ (un compact). Comme $f$ est continue, ces extrema existent forcément : il faut les chercher à la fois à l’intérieur (parmi les points critiques où $\nabla f = 0$) et sur le bord (les 4 côtés du carré).",
+      "en": "Find the smallest and largest value of f on a closed bounded domain."
+    },
+    "tranche": {
+      "graphe": "Intégrale double et Fubini",
+      "fr": "Permet de calculer l’intégrale double de $f$ sur un rectangle $[x_{\min}, x_{\max}] \times [y_{\min}, y_{\max}]$ en le ramenant à deux intégrales simples successives. Le théorème de Fubini garantit que, si $f$ est continue sur ce rectangle, intégrer d’abord en $x$ puis en $y$ donne le même résultat qu’intégrer d’abord en $y$ puis en $x$.",
+      "en": "Compute a signed volume by integrating one variable then the other."
+    },
+    "vol": {
+      "graphe": "Intégrale triple",
+      "fr": "Intégrer h = f(x, y) + z sur un pavé.",
+      "en": "Integrate h = f(x, y) + z over a box."
+    }
+  }
+}

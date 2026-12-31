@@ -1,0 +1,134 @@
+{
+  "_mode_emploi": "Modifiez seulement le texte entre guillemets après « fr » et « en ». « graphe » sert à vous repérer. Pour un guillemet dans un texte, utilisez « » ou \\\".",
+  "bouton": {
+    "fr": "Comment lire le graphe",
+    "en": "How to read the graph"
+  },
+  "textes": {
+    "plot": {
+      "graphe": "Graphe de f",
+      "fr": "Les couleurs représentent la hauteur de la fonction : les tons rouges indiquent les valeurs les plus élevées sur le domaine, et les tons bleus les plus faibles (les minima). Pour ajuster l'étendue affichée, utilisez le sélecteur ± dans la barre du haut. Attention tout de même, il peut y avoir des bugs pour des fonctions 'complexes', pour cela réduire la plage d'affichage",
+      "en": "Height is f(x, y). Drag to rotate, scroll to zoom."
+    },
+    "domaine": {
+      "graphe": "Domaine de définition",
+      "fr": "Il n'y a pas de graphique ici, seulement la condition affichée. Quand une fonction a des restrictions (division par zéro, racine négative, etc.), cela se traduit sur le graphe 3D par des zones manquantes ou des 'trous'.",
+      "en": "Each line is a condition read from the formula; all must hold at once."
+    },
+    "surfaceDx": {
+      "graphe": "Dérivée partielle ∂f/∂x",
+      "fr": "Les couleurs et la hauteur indiquent le sens et l’intensité de la pente selon $x$ : les tons chauds (rouge/orange) montrent une montée rapide, les tons froids (bleu) une descente marquée, et les zones intermédiaires (vert/jaune) une pente faible ou proche de zéro.",
+      "en": "Height is the slope in the x direction: positive where f rises, zero where it is momentarily flat."
+    },
+    "surfaceDy": {
+      "graphe": "Dérivée partielle ∂f/∂y",
+      "fr": "Les couleurs et la hauteur indiquent le sens et l’intensité de la pente selon $x$ : les tons chauds (rouge/orange) montrent une montée rapide, les tons froids (bleu) une descente marquée, et les zones intermédiaires (vert/jaune) une pente faible ou proche de zéro.",
+      "en": "Read it like ∂f/∂x, in the y direction."
+    },
+    "vue": {
+      "graphe": "Point sur la surface",
+      "fr": "Le point blanc correspond aux coordonnées $(x, y, f(x, y))$ saisies. Les deux courbes colorées (rouge et verte) montrent le profil de la surface lorsqu'on se déplace uniquement selon $x$ ou selon $y$, et les deux segments droits qui les effleurent représentent les tangentes locales en ce point : leur inclinaison correspond directement aux valeurs de $\frac{\partial f}{\partial x}$ et $\frac{\partial f}{\partial y}$.",
+      "en": "Red: slice with y fixed; green: slice with x fixed. Thick segments are tangents. Type t in x or y to follow a path."
+    },
+    "planX": {
+      "graphe": "∂f/∂x le long du chemin",
+      "fr": "Abscisse : t. Ordonnée : ∂f/∂x au point (x(t), y(t)).",
+      "en": "Horizontal: t. Vertical: ∂f/∂x at (x(t), y(t))."
+    },
+    "planY": {
+      "graphe": "∂f/∂y le long du chemin",
+      "fr": "Abscisse : t. Ordonnée : ∂f/∂y au point (x(t), y(t)).",
+      "en": "Horizontal: t. Vertical: ∂f/∂y at (x(t), y(t))."
+    },
+    "diff": {
+      "graphe": "Différentiabilité",
+      "fr": "Le plan bleu représente l’approximation linéaire (le plan tangent au point $a$) et la flèche blanche au sol montre le déplacement $h$ entre $a$ et $a + h$. Le segment vertical rouge mesure le reste $r(h)$, c’est-à-dire l’écart entre la vraie valeur $f(a+h)$ sur la surface et la valeur prédite par le plan tangent. Glissez le curseur de taille de $h$ vers la gauche pour zoomer vers $a$",
+      "en": "Blue: tangent plane and linear part; red: remainder. Shrink h: f is differentiable if remainder / ‖h‖ tends to 0."
+    },
+    "planGrad": {
+      "graphe": "Gradient",
+      "fr": "Le fond coloré et les cercles blancs représentent les lignes de niveau de $f$, et les petites flèches forment le champ du gradient (pointant vers les montées les plus rapides).",
+      "en": "Arrows: gradient directions, perpendicular to level lines. Click to place the point; the ball climbs."
+    },
+    "planTg": {
+      "graphe": "Plan tangent",
+      "fr": "le point blanc est $a$, le point violet est $a+h$, et le carré violet délimite la fenêtre d’étude. Les zones colorées/hachurées repèrent là où l’écart entre la surface et le plan dépasse la tolérance fixée. la surface représente la vraie fonction $f$, et le plan qui l’effleure en $a$ est l’approximation linéaire (le plan tangent) au-dessus du domaine au sol.",
+      "en": "Left: error (green small, red large). Right: orange surface and blue plane. Shrink the window to see them merge."
+    },
+    "planDepart": {
+      "graphe": "Jacobienne du graphe",
+      "fr": "En haut, c’est le petit carré de départ dans le plan $(x, y)$. En bas, c’est ce carré posé sur la surface en 3D : les flèches montrent la pente locale et le parallélogramme indique l’aire étirée. Réduisez côté h pour voir si l’aire se stabilise et si l’erreur tombe près de 0 ",
+      "en": "Left: starting square. Right: its image and the parallelogram given by the Jacobian."
+    },
+    "swPlan": {
+      "graphe": "Théorème de Schwarz",
+      "fr": "Sur la carte du haut, le point blanc marque l’endroit où l’on teste la symétrie au milieu des lignes de niveau de $f$, tandis que la courbe rouge montre comment $\frac{\partial f}{\partial x}$ évolue quand $y$ varie autour de ce point et que la courbe verte montre comment $\frac{\partial f}{\partial y}$ évolue quand $x$ varie autour de ce même point (avec leurs pentes en pointillés). En comparant ces deux pentes",
+      "en": "The dashed slopes of the two curves are the mixed derivatives: they should match."
+    },
+    "hePlan": {
+      "graphe": "Hessienne et courbure",
+      "fr": "Flèches : directions propres. La courbe donne vᵀHv selon l’angle : au-dessus de 0, f se courbe vers le haut.",
+      "en": "Arrows: eigendirections. The curve gives vᵀHv by angle: above 0, f bends upwards."
+    },
+    "taPlan": {
+      "graphe": "Taylor-Young",
+      "fr": "vérifie d’abord la flèche violette sur la carte, puis regarde si la courbe bleue (ordre 2) colle plus longtemps à l’orange ($f$) que la verte (ordre 1), et enfin contrôle que les colonnes d’erreur chutent quand $\Vert{}h\Vert{}$ rétrécit.",
+      "en": "Compare f (orange) with the approximations: near the point, order 2 fits better."
+    },
+    "coPlan": {
+      "graphe": "Convexité",
+      "fr": "Cliquez deux points. Sur ce segment, convexe signifie : courbe sous la corde et au-dessus de la tangente.",
+      "en": "Click two points. Along that segment, convex means: curve below the chord and above the tangent."
+    },
+    "planCh": {
+      "graphe": "Règle de la chaîne",
+      "fr": "Sur la carte du haut, le point blanc repère $(u, v)$ avec ses directions locales (rouge, verte, violette) face aux lignes de niveau de $g$, tandis que la carte du bas montre l’image $(x, y)$ sur les cercles de $f$ avec les directions transformées par $J_\phi$ ; le bloc de droite confirme ensuite le calcul en multipliant $[\partial f/\partial x\;\partial f/\partial y]$ par $J_\phi$, où une dérivée nulle (ici $\partial g/\partial v = 0$) indique que ce déplacement reste tangent aux courbes de niveau.",
+      "en": "Left: (u, v) plane. Right: (x, y) plane. Red and green: moves in u and v."
+    },
+    "planImp": {
+      "graphe": "Fonctions implicites",
+      "fr": "Sur le graphe, le point blanc est le point de départ sur la courbe de niveau, et l’arc orange montre le petit morceau autour de ce point où la courbe ne fait pas demi-tour : on peut donc la lire localement comme une fonction $y = \phi(x)$, tandis que la flèche verte indique la direction locale du gradient (qui aide à savoir si la pente est bien définie et non verticale).   ",
+      "en": "Black: level curve through the clicked point. Orange: the part that is a graph; ∂f/∂y ≠ 0 is sufficient."
+    },
+    "planInv": {
+      "graphe": "Inversion locale de ∇f",
+      "fr": "Sur la carte du haut, le point blanc représente la position $a$ entourée d’un petit cercle violet qui délimite la zone locale où l’on peut « revenir en arrière » sans ambiguïté (tandis que le point orange plus loin illustre qu’un autre endroit peut produire exactement le même résultat), et la carte du bas montre comment ce petit cercle est déformé en une boucle violette autour de son image $F(a)$ (point blanc) sans se replier sur elle-même.",
+      "en": "If det ≠ 0 and f is C², it is possible locally. An orange point shows it is not unique globally."
+    },
+    "jacDepart": {
+      "graphe": "Jacobienne et jacobien",
+      "fr": "En haut, vous voyez un petit carré centré autour du point $a$ (avec son bord gauche en vert et son bord bas en rouge pour servir de repère d'orientation). En bas, c’est l’image de ce carré transformée par le gradient $\nabla f$. Les couleurs vert et rouge montrent si l’orientation est conservée ou inversée : si $\det J(a) < 0$, l’image est retournée comme dans un miroir (ici, le bord rouge et le bord vert s’inversent).",
+      "en": "Shrink h: the image of the square approaches the purple parallelogram and the area ratio tends to |det J|."
+    },
+    "carte1": {
+      "graphe": "Points critiques",
+      "fr": "Couleurs : niveaux de f. Points rouges : ∇f = 0.",
+      "en": "Colours: levels of f. Red dots: ∇f = 0."
+    },
+    "carte2": {
+      "graphe": "Nature d’un point critique",
+      "fr": "Sur la carte en haut à gauche, le point rose repère le point critique sélectionné (ici P5) au sein des niveaux de $f$, tandis que le graphique en bas à gauche montre comment $f$ varie le long des deux directions propres de $H$ (courbes bleue et rouge) ; pour conclure, lis d’abord le bloc de droite pour vérifier si $\det H$ permet un diagnostic formel, puis compare les deux courbes pour voir si la surface redescend des deux côtés (allure de maximum), monte des deux côtés (allure de minimum) ou s’inverse selon la direction (col), tout en gardant à l’esprit qu’un cas dégénéré exige de la prudence.",
+      "en": "Pick a point. Both slices bend up: minimum; down: maximum; opposite: saddle."
+    },
+    "carte3": {
+      "graphe": "Multiplicateurs de Lagrange",
+      "fr": "Aux candidats, ∇f (violet) et ∇g (vert) sont alignés.",
+      "en": "At candidates, ∇f (purple) and ∇g (green) are parallel."
+    },
+    "carte4": {
+      "graphe": "Extrema sur un compact",
+      "fr": "En haut, la carte colorée montre les valeurs de $f$ sur le carré avec les repères min et max (ainsi que des points candidats/échantillonnés). En bas, la courbe 1D déroule les valeurs de $f$ le long du parcours affiché pour repérer visuellement les pics et creux. Ajustez $R$ pour agrandir ou réduire le domaine de recherche.",
+      "en": "Compare the interior and the boundary. The right curve walks along the four sides."
+    },
+    "tranche": {
+      "graphe": "Intégrale double et Fubini",
+      "fr": "Gauche : une tranche à y fixé. Droite : son aire A(y). L’aire sous A est l’intégrale double.",
+      "en": "Left: a slice at fixed y. Right: its area A(y). The area under A is the double integral."
+    },
+    "vol": {
+      "graphe": "Intégrale triple",
+      "fr": "La courbe donne l’intégrale B(z) de chaque tranche ; l’aire sous B est l’intégrale triple.",
+      "en": "The curve gives the integral B(z) of each slice; the area under B is the triple integral."
+    }
+  }
+}

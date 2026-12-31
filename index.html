@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="data:," />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,500;0,600;1,500&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    // appliqué avant l'affichage pour éviter un flash
+    let theme;
+    try { theme = localStorage.getItem("theme"); } catch {}
+    document.documentElement.dataset.theme = theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "sombre" : "clair");
+  </script>
+  <title>Traceur 2D / 3D - Pyodide</title>
+  <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+</head>
+<body>
+  <header class="tete">
+    <canvas id="niveaux" aria-hidden="true"></canvas>
+    <div class="titre">
+      <h1>Analyse de f(x, y)</h1>
+      <p id="sousTitre" data-bilingue></p>
+    </div>
+    <div class="langue" data-bilingue><button type="button" id="theme"></button> <button type="button" value="fr">Français</button> <button type="button" value="en">English</button></div>
+  </header>
+
+  <div class="barre">
+    <div class="formule">
+      <label for="expr">f =</label>
+      <input id="expr" value="sin(sqrt(x**2 + y**2))" spellcheck="false" autocomplete="off" />
+      <button id="btn" type="button" disabled>Tracer</button>
+    </div>
+    <div class="reglages">
+      <select id="mode" aria-label="Mode">
+        <option value="2d">2D : f(x)</option>
+        <option value="3d" selected>3D : f(x, y)</option>
+      </select>
+      <label>Résolution : <input id="resolution" type="number" min="10" max="150" step="2" value="48" /></label>
+      <label>Plage (±) : <input id="plage" type="number" min="1" max="1000" step="1" value="8" /></label>
+      <button id="materialBtn" type="button">Matière : pleine</button>
+      <button id="reset" type="button">Réinitialiser la vue</button>
+    </div>
+    <p id="etat">Chargement de Pyodide...</p>
+  </div>
+
+  <div class="page">
+  <nav aria-label="Sommaire" data-bilingue></nav>
+  <main>
+  <div>
+  <h3>Graphe de f</h3>
+  <canvas id="plot" width="820" height="480"></canvas>
+  <p id="readout"></p>
+  </div>
+
+  <section id="etude">
+    <h3>Domaine de définition</h3>
+    <ul id="domaine"></ul>
+
+    <h3 style="color:#dc2626">Surface z = ∂f/∂x(x, y)</h3>
+    <canvas id="surfaceDx" width="820" height="480"></canvas>
+    <p id="lectureDx"></p>
+    <h3 style="color:#16a34a">Surface z = ∂f/∂y(x, y)</h3>
+    <canvas id="surfaceDy" width="820" height="480"></canvas>
+    <p id="lectureDy"></p>
+
+    <h3>Point sur la surface</h3>
+    <p>
+      <label>x : <input id="a" type="text" size="8" value="1" /></label>
+      <label>y : <input id="b" type="text" size="8" value="1" /></label>
+    </p>
+    <p>Un nombre place un point. Avec <b>t</b> (ex. x : t, y : t), les dérivées partielles sont tracées en fonction de t.</p>
+    <p id="valeurs"></p>
+    <p>
+      <span style="color:#dc2626">Rouge : ∂f/∂x</span> ·
+      <span style="color:#16a34a">Vert : ∂f/∂y</span> ·
+      Glisser : tourner · Maj + glisser : déplacer · Molette : zoom · Double-clic : réinitialiser
+    </p>
+    <canvas id="vue" width="820" height="480" style="touch-action:none; cursor:grab;"></canvas>
+
+    <div id="parametre" hidden>
+      <h3 style="color:#dc2626">∂f/∂x en fonction de t</h3>
+      <canvas id="planX" width="820" height="360"></canvas>
+      <p id="lectureX"></p>
+      <h3 style="color:#16a34a">∂f/∂y en fonction de t</h3>
+      <canvas id="planY" width="820" height="360"></canvas>
+      <p id="lectureY"></p>
+    </div>
+
+    <h3>Différentiabilité en a = (x, y) : f(a+h) = f(a) + D<sub>f,a</sub>(h) + o(‖h‖)</h3>
+    <p>
+      <label>Échelle :
+        <select id="echelle">
+          <option value="global" selected>comme le graphe principal</option>
+          <option value="local">zoom autour de a</option>
+        </select>
+      </label>
+      <label>h1 : <input id="h1" type="number" step="0.1" value="1" /></label>
+      <label>h2 : <input id="h2" type="number" step="0.1" value="0.5" /></label>
+      <label>Taille de h (glisser vers la gauche pour h → 0) :
+        <input id="taille" type="range" min="1" max="100" value="100" />
+      </label>
+    </p>
+    <canvas id="diff" width="820" height="480" style="display:block; touch-action:none; cursor:grab;"></canvas>
+    <pre id="calcul"></pre>
+
+    <p><b>Dans le plan ci-dessous :</b> cliquer pour poser le point, glisser pour déplacer, molette pour zoomer, double-clic pour revenir.</p>
+
+    <h3>Gradient de f : la direction de plus forte montée</h3>
+    <p>Couleurs : hauteur de f (bleu bas, rouge haut). Il est perpendiculaire aux lignes de niveau (en noir, celle du point).
+       La bille violette suit le gradient en montant.</p>
+    <p id="planGradErreur" class="erreur"></p>
+    <canvas id="planGrad" width="600" height="600" style="display:block; touch-action:none; cursor:crosshair; max-width:100%;"></canvas>
+    <pre id="infoGrad"></pre>
+
+    <h3>Matrice jacobienne et jacobien (n = p = 2)</h3>
+    <p>Ici F = ∇f, de R² dans R² : sa matrice jacobienne est la <b>hessienne</b> de f.
+      <label>Côté h : <input id="jacH" type="range" min="0.05" max="1.5" step="0.05" value="1" /></label></p>
+    <p>Près de a, ∇f(a + k) ≈ ∇f(a) + J(a)·k. Cliquez à gauche pour placer a, puis réduisez h : l'image (traits pleins)
+       rejoint le parallélogramme violet donné par J. Fond rouge : det J &gt; 0, bleu : det J &lt; 0, blanc : 0.</p>
+    <p id="jacErreur" class="erreur"></p>
+    <div class="graphes">
+      <canvas id="jacDepart" width="400" height="400" style="max-width:100%; touch-action:none; cursor:crosshair"></canvas>
+      <canvas id="jacArrivee" width="400" height="400" style="max-width:100%"></canvas>
+    </div>
+    <pre id="jacInfo" style="white-space:pre-wrap"></pre>
+    <h3>Plan tangent et approximation linéaire</h3>
+    <p>Cliquez pour choisir a. Réduisez la fenêtre : la surface rejoint son plan tangent si f est différentiable.</p><p>h1 <input id="th1" value="0.6" size="8"> h2 <input id="th2" value="0.4" size="8"> erreur tolérée <input id="eps" value="0.05" size="8"> fenêtre <input id="fen" type="range" min="-3" max="0.5" step="0.05" value="0"></p><p id="planTgErreur" class="erreur"></p>
+    <div class="graphes"><canvas id="planTg" width="400" height="400" style="max-width:100%; touch-action:none"></canvas><canvas id="vueTg" width="500" height="420" style="max-width:100%; touch-action:none"></canvas></div>
+    <pre id="infoTg" style="white-space:pre-wrap"></pre>
+    <h3>Jacobienne du graphe : F(x, y) = (x, y, f(x, y))</h3>
+    <p>Ici n = 2 et p = 3 : matrice 3 × 2, sans déterminant. Ses colonnes engendrent le plan tangent.</p><p>côté h <input id="cote" type="range" min="-2" max="0" step="0.05" value="-0.3"> <label><input id="zoom" type="checkbox"> zoom autour de F(a)</label></p><p id="planDepartErreur" class="erreur"></p>
+    <div class="graphes"><canvas id="planDepart" width="400" height="400" style="max-width:100%; touch-action:none"></canvas><canvas id="planImage" width="500" height="420" style="max-width:100%; touch-action:none"></canvas></div>
+    <pre id="infoJac" style="white-space:pre-wrap"></pre>
+    <h3>Théorème de Schwarz</h3>
+    <p>Comparaison des deux dérivées secondes croisées au point cliqué.</p><p id="swPlanErreur" class="erreur"></p>
+    <div class="graphes"><canvas id="swPlan" width="400" height="400" style="max-width:100%; touch-action:none"></canvas><canvas id="swG" width="400" height="260" style="max-width:100%; touch-action:none"></canvas><canvas id="swD" width="400" height="260" style="max-width:100%; touch-action:none"></canvas></div>
+    <pre id="swInfo" style="white-space:pre-wrap"></pre>
+    <h3>Hessienne et courbure</h3>
+    <p>Vert : hessienne positive ; rouge : négative ; jaune : signes mêlés.</p><p><label><input id="heCrit" type="checkbox"> aller au point critique voisin</label></p><p id="hePlanErreur" class="erreur"></p>
+    <div class="graphes"><canvas id="hePlan" width="400" height="400" style="max-width:100%; touch-action:none"></canvas><canvas id="heG" width="400" height="260" style="max-width:100%; touch-action:none"></canvas></div>
+    <pre id="heInfo" style="white-space:pre-wrap"></pre>
+    <h3>Formule de Taylor-Young</h3>
+    <p>Approximations d’ordre 1 et 2 autour du point cliqué.</p><p>direction <input id="taAngle" type="range" min="0" max="360" step="5" value="30"> fenêtre <input id="taW" type="range" min="0.1" max="2" step="0.1" value="1"> surface <select id="taOrdre"><option value="1">ordre 1</option><option value="2" selected>ordre 2</option></select></p><p id="taPlanErreur" class="erreur"></p>
+    <div class="graphes"><canvas id="taPlan" width="400" height="400" style="max-width:100%; touch-action:none"></canvas><canvas id="taG" width="400" height="260" style="max-width:100%; touch-action:none"></canvas><canvas id="vueTa" width="420" height="320" style="max-width:100%; touch-action:none"></canvas></div>
+    <pre id="taInfo" style="white-space:pre-wrap"></pre>
+    <h3>Convexité</h3>
+    <p>Le segment [A, B] relie les deux derniers points cliqués.</p><p id="coPlanErreur" class="erreur"></p>
+    <div class="graphes"><canvas id="coPlan" width="400" height="400" style="max-width:100%; touch-action:none"></canvas><canvas id="coG" width="400" height="260" style="max-width:100%; touch-action:none"></canvas></div>
+    <pre id="coInfo" style="white-space:pre-wrap"></pre>
+    <h3>Règle de la chaîne : g(u, v) = f(x(u, v), y(u, v))</h3>
+    <p>Changement de variables fixé : les coordonnées polaires, x = u cos v et y = u sin v.</p><p id="planChErreur" class="erreur"></p>
+    <div class="graphes"><canvas id="planCh" width="400" height="400" style="max-width:100%; touch-action:none"></canvas><canvas id="imageCh" width="400" height="400" style="max-width:100%; touch-action:none"></canvas></div>
+    <pre id="infoCh" style="white-space:pre-wrap"></pre>
+    <h3>Fonctions implicites</h3>
+    <p>Cliquez : on étudie la courbe de niveau de f qui passe par ce point.</p><p id="planImpErreur" class="erreur"></p>
+    <div class="graphes"><canvas id="planImp" width="400" height="400" style="max-width:100%; touch-action:none"></canvas></div>
+    <pre id="infoImp" style="white-space:pre-wrap"></pre>
+    <h3>Inversion locale de F = ∇f</h3>
+    <p>Noir : le point a ; orange : les autres points qui ont le même gradient.</p><p id="planInvErreur" class="erreur"></p>
+    <div class="graphes"><canvas id="planInv" width="400" height="400" style="max-width:100%; touch-action:none"></canvas><canvas id="imageInv" width="400" height="400" style="max-width:100%; touch-action:none"></canvas></div>
+    <pre id="infoInv" style="white-space:pre-wrap"></pre>
+    <div id="notions"></div>
+  </section>
+  </main>
+  </div>
+
+  <script type="module">
+    import { differentier, reinitialiserDiff } from "./javascript/differentiabilite.js";
+    import { jacobienne } from "./javascript/jacobienne.js";
+    import { notions } from "./javascript/notions.js";
+    import { illustrerTangent } from "./javascript/tangent.js";
+    import { illustrerJacobien } from "./javascript/jacobien.js";
+    import { illustrerOrdre2 } from "./javascript/second.js";
+    import { illustrerTheoremes } from "./javascript/theoremes.js";
+    import { demarrer, habiller } from "./javascript/ui.js";
+    import { illustrer } from "./javascript/champs.js";
+    import { GraphPlotter } from "./javascript/plotter.js";
+    import { dessinerNiveaux } from "./javascript/entete.js";
+    import { creerEvaluateur } from "./javascript/evaluateur.js";
+    import { etudier, reinitialiserVue, matiere } from "./javascript/etude.js";
+
+    const exprInput = document.getElementById("expr");
+    const resInput = document.getElementById("resolution");
+    const readout = document.getElementById("readout");
+    const modeSelect = document.getElementById("mode");
+    const materialBtn = document.getElementById("materialBtn");
+    const resetBtn = document.getElementById("reset");
+    const btn = document.getElementById("btn");
+
+    const plotter = new GraphPlotter(document.getElementById("plot"), readout);
+    const etat = document.getElementById("etat"); // le traceur n'écrit pas ici
+    let evaluateur = null;
+
+    function syncMaterialLabel() {
+      const isSolid = plotter.renderMode === "solid";
+      materialBtn.textContent = isSolid ? "Matière : pleine" : "Matière : fil de fer";
+      materialBtn.disabled = modeSelect.value !== "3d";
+    }
+
+    function syncModeButtons() {
+      const is3d = modeSelect.value === "3d";
+      resetBtn.textContent = is3d ? "Réinitialiser la vue" : "Réinitialiser le zoom";
+      syncMaterialLabel();
+      document.getElementById("etude").hidden = !is3d;
+    }
+
+    function lireResolution() {
+      let n = parseInt(resInput.value, 10) || 32;
+      n = Math.max(10, Math.min(150, n));
+      resInput.value = n;
+      return n;
+    }
+
+    function lirePlage() {
+      const champ = document.getElementById("plage");
+      const v = Math.max(1, Math.min(1000, Number(champ.value) || 20));
+      champ.value = v;
+      return v;
+    }
+
+    function tracer() {
+      if (!evaluateur) return;
+
+      etat.textContent = "";
+      const expr = exprInput.value.trim();
+      if (!expr) {
+        etat.textContent = "Erreur : entre une expression mathématique.";
+        return;
+      }
+
+      try {
+        if (modeSelect.value === "2d") {
+          const [xs, ys] = evaluateur.courbe(expr, lirePlage());
+          plotter.set2D(xs, ys, expr);
+        } else {
+          const [xs, ys, zs] = evaluateur.surface(expr, lireResolution(), lirePlage());
+          plotter.set3D(xs, ys, zs, expr);
+          const a = document.getElementById("a").value.trim();
+          const b = document.getElementById("b").value.trim();
+          etudier(evaluateur, expr, a, b, lirePlage(), lireResolution());
+          matiere(plotter.renderMode);
+          differentier(evaluateur, expr, a, b);
+          try { illustrer(evaluateur, expr); } catch (e) { etat.textContent = "Erreur (gradient) : " + e.message; }
+          notions(evaluateur, expr);
+          jacobienne(evaluateur, expr);
+          for (const module of [illustrerTangent, illustrerJacobien, illustrerOrdre2, illustrerTheoremes]) {
+            try { module(evaluateur, expr); } catch (e) { etat.textContent = "Erreur : " + String(e.message || e).trim().split("\n").pop(); }
+          }
+        }
+      } catch (err) {
+        // La dernière ligne de l'erreur Python suffit à comprendre le problème
+        const message = String(err.message || err).trim().split("\n").pop();
+        etat.textContent = "Erreur : " + message;
+      }
+      habiller();
+      dessinerNiveaux(evaluateur, expr);
+    }
+
+    btn.addEventListener("click", tracer);
+    exprInput.addEventListener("change", tracer);
+    resInput.addEventListener("change", tracer);
+    document.getElementById("plage").addEventListener("change", tracer);
+    document.getElementById("a").addEventListener("change", tracer);
+    document.getElementById("b").addEventListener("change", tracer);
+    resetBtn.addEventListener("click", () => {
+      plotter.resetView();
+      reinitialiserVue();
+      reinitialiserDiff();
+    });
+
+    materialBtn.addEventListener("click", () => {
+      plotter.toggleRenderMode();
+      matiere(plotter.renderMode);
+      syncMaterialLabel();
+    });
+
+    modeSelect.addEventListener("change", () => {
+      syncModeButtons();
+      tracer();
+    });
+
+    syncModeButtons();
+    demarrer(() => tracer());
+
+    try {
+      evaluateur = await creerEvaluateur();
+      btn.disabled = false;
+      tracer();
+    } catch (err) {
+      etat.textContent = "Erreur de chargement : " + (err.message || err);
+    }
+  </script>
+</body>
+</html>
