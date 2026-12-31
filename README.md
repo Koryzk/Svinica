@@ -1,84 +1,100 @@
-# Svinica — analyse des fonctions de plusieurs variables
+# Svinica — exploring multivariable functions
 
-Un site pour **explorer** les notions de calcul différentiel et intégral à plusieurs variables :
-on saisit une fonction `f(x, y)`, et les graphes et les calculs se mettent à jour.
-Interface en français et en anglais.
+A website to **explore** multivariable differential and integral calculus: type a function
+`f(x, y)` and the graphs and computations update. The interface is available in French and English.
 
-![Aperçu du site](docs/apercu.png)
+![Screenshot of the website](docs/apercu.png)
 
-## Ce qu'on peut y voir
+## About
 
-- graphe de f, domaine de définition, dérivées partielles ;
-- différentiabilité, gradient, plan tangent, jacobienne ;
-- théorème de Schwarz, hessienne, Taylor-Young, convexité ;
-- règle de la chaîne, fonctions implicites, inversion locale ;
-- points critiques, extrema liés (Lagrange), extrema sur un carré ;
-- intégrales doubles et triples.
+I am a student and this is a personal project. It is not necessarily finished and it may contain
+mistakes, both in the computations and in the explanations, so read it critically. If you want to
+take it further, feel free to use it as a starting point, within the terms of the
+[license](LICENSE).
 
-## Lancer le site
+## What you can see
 
-Il faut un petit serveur local (ouvrir `index.html` par un double-clic ne suffit pas) :
+- graph of f, domain, partial derivatives;
+- differentiability, gradient, tangent plane, Jacobian;
+- Schwarz's theorem, Hessian, Taylor–Young, convexity;
+- chain rule, implicit functions, local inversion;
+- critical points, constrained extrema (Lagrange), extrema on a square;
+- double and triple integrals.
+
+## Running the website
+
+You need a small local server (double-clicking `index.html` is not enough):
 
 ```sh
 python -m http.server
 ```
 
-Puis ouvrir <http://localhost:8000>. Les calculs Python tournent dans le navigateur grâce à
-Pyodide. Pyodide, KaTeX et les polices sont téléchargés : une connexion internet est nécessaire.
+Then open <http://localhost:8000>. The Python computations run in the browser thanks to Pyodide.
+Pyodide, KaTeX and the fonts are downloaded, so an internet connection is required.
 
-## Écrire une formule
+## Writing a formula
 
-La syntaxe est celle de Python, et `^` est accepté pour les puissances.
+The syntax is Python's, and `^` is also accepted for powers.
 
-| Élément | Écritures |
+| Element | Notation |
 |---|---|
-| Opérations | `+  -  *  /  **  ^  %  //` |
-| Fonctions | `sin cos tan asin acos atan exp log log10 sqrt abs fabs` |
-| Constantes | `pi`, `e` |
-| Définition par cas | `x*y/(x**2+y**2) if x or y else 0` |
+| Operations | `+  -  *  /  **  ^  %  //` |
+| Functions | `sin cos tan asin acos atan exp log log10 sqrt abs fabs` |
+| Constants | `pi`, `e` |
+| Piecewise definition | `x*y/(x**2+y**2) if x or y else 0` |
 
-La multiplication s'écrit toujours : `2*x`, et non `2x`. Toute autre écriture est refusée.
+Multiplication must always be written: `2*x`, not `2x`. Any other notation is rejected.
 
-## Modifier les textes d'aide
+## Editing the help texts
 
-Les boutons « À quoi ça sert » et « Comment lire le graphe » lisent :
+The "Why it matters" and "How to read the graph" buttons read:
 
 - `textes/a_quoi_ca_sert.json`
 - `textes/comment_lire.json`
 
-On peut y mettre du LaTeX : `$ … $` dans la phrase, `$$ … $$` centré sur sa ligne.
-Dans une formule, `\frac` et `\\frac` sont tous deux acceptés par le site.
+Each entry has a French (`fr`) and an English (`en`) text. The English texts are currently shorter
+than the French ones.
 
-## Organisation
+LaTeX is supported: `$ … $` inside a sentence, `$$ … $$` centred on its own line. Inside a formula,
+the website accepts both `\frac` and `\\frac`.
+
+## Project layout
 
 ```
 index.html      page
-style.css       apparence
-javascript/     interface et graphes
-python/         calculs
-textes/         textes d'aide
+style.css       appearance
+javascript/     interface and graphs
+python/         computations
+textes/         help texts
 tests/          tests
 ```
 
 ## Tests
 
 ```sh
-python -m unittest discover tests    # calculs et saisie des formules
-node --test tests/test_latex.mjs     # textes d'aide (Node 22 ou plus récent)
+python -m unittest discover tests    # computations and formula input
+node --test tests/test_latex.mjs     # help texts (Node 22 or later)
 ```
 
-## Limites
+## Limitations
 
-Tout est calculé **numériquement** : les verdicts sont des indices, pas des démonstrations.
-À confirmer à la main dans les cas limites.
+Everything is computed **numerically**: the verdicts are clues, not proofs. Check borderline cases
+by hand.
 
-- La différentiabilité est testée sur des directions et quelques courbes ; des cas comme
-  `abs(x*y)**0.51` restent « indécis ».
-- Une fonction à peine dérivable, comme `abs(x)**1.1` en 0, peut être déclarée non dérivable.
-- Les points critiques sont cherchés dans [-3 ; 3]².
-- Les extrema liés aux points non dérivables de la contrainte ne sont pas détectés.
-- Sur un carré, un pôle sans changement de signe, comme `1/(x-0.005)**2`, peut passer inaperçu.
+- Differentiability is tested along directions and a few curves; cases such as `abs(x*y)**0.51`
+  remain "undecided".
+- A barely differentiable function, such as `abs(x)**1.1` at 0, may be reported as not
+  differentiable.
+- Critical points are searched for in [-3, 3]² only.
+- Constrained extrema at points where the function is not differentiable are not detected.
+- On a square, a pole without a sign change, such as `1/(x-0.005)**2`, may go unnoticed.
 
-## Licence
+## Use of AI
 
-Ce projet est distribué sous la licence [GNU GPL version 3](LICENSE).
+An artificial intelligence (Claude, by Anthropic) was used to help develop this project, in
+particular for the interface redesign, checking and fixing the computations, the help texts, the
+tests and this README.
+
+## License
+
+This project is distributed under the [GNU GPL version 3](LICENSE).
